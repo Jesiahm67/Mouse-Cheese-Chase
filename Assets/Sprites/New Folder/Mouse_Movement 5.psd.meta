@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: e147893d2b6254a41b85498ab6f1e712
+guid: 99be04ce13d92dc429fdafe99afe958b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5271165348124056968
-    second: Mouse_Movement 5(2)_0
+      213: -8904809569471928971
+    second: Mouse_Movement 5_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -152,23 +152,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Mouse_Movement 5(2)_0
+      name: Mouse_Movement 5_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 43
-        width: 63
+        x: 1
+        y: 23
+        width: 62
         height: 21
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 88d584fc4f0f62940800000000000000
-      internalID: 5271165348124056968
+      spriteID: 575602350e2cb6480800000000000000
+      internalID: -8904809569471928971
       vertices: []
       indices: 
       edges: []
@@ -177,7 +177,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 8330096b116b12a449f869e61d27667c
     internalID: 0
     vertices: []
     indices: 
@@ -187,7 +187,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Mouse_Movement 5(2)_0: 5271165348124056968
+      Mouse_Movement 5_0: -8904809569471928971
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
