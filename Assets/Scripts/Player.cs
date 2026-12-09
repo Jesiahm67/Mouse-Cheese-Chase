@@ -1,4 +1,3 @@
-
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -8,33 +7,28 @@ using UnityEngine.SceneManagement;
 [RequireComponent(typeof(Animator))]
 [RequireComponent(typeof(SpriteRenderer))]
 [RequireComponent(typeof(CapsuleCollider2D))]
-
 public class Playerscript : MonoBehaviour
 {
     [Header("Components")]
     public AudioSource PlayerAudioSource;
     public Animator Animator;
     public SpriteRenderer SR;
-
     private Rigidbody2D rb;
     private CapsuleCollider2D capsule;
+    public Health HeartUI;
+
 
     [Header("Health")]
-    public int Maximum_Health = 100;
+    public int Maximum_Health = 3;
     public int Health;
-    public TextMeshPro HealthText;
 
-    [Header("Timer")]
-    public float Gaming_Time = 300f;
-    public TextMeshPro Timer;
-
-    private bool Times_Up;
 
     [Header("Score")]
     public int Cheese_Collected = 0;
+    public TextMeshPro ScoreText;
 
     [Header("Movement")]
-    public float MaxSpeed = 20f;
+    public float MaxSpeed = 30f;
     public float SprintAccelerator = 2.5f;
 
     private float currentSpeed;
@@ -42,7 +36,7 @@ public class Playerscript : MonoBehaviour
     private float moveY;
 
     [Header("Jumping")]
-    public float MaxJumpingForce = 5f;
+    public float MaxJumpingForce = 60f;
     public ParticleSystem JumpDust;
     public AudioClip JumpSound;
 
@@ -52,19 +46,18 @@ public class Playerscript : MonoBehaviour
     [Header("Climbing")]
     public LayerMask ClimbableLayer;
     public float ClimbSpeed = 5f;
-    public float SurfaceCheckDistance = 0.35f;
+    public float SurfaceCheckDistance = 1f;
     public float WallCheckHeight = 0.5f;
+    public float WallContactGraceTime = 0.3f;
 
     [Header("Wall Jump")]
     public float WallJumpLockDuration = 0.2f;
-    private float wallJumpLockUntil;
+
 
     [Header("Collider Sizes")]
-    public Vector2 HorizontalColliderSize =
-        new Vector2(0.3746144f, 0.1527142f);
+    public Vector2 HorizontalColliderSize = new Vector2(0.3592974f, 0.1160876f);
 
-    public Vector2 VerticalColliderSize =
-        new Vector2(0.06048782f, 0.2660274f);
+    public Vector2 VerticalColliderSize = new Vector2(0.05110199f, 0.3226264f);
 
     private bool isGrounded;
     private bool isClimbing;
@@ -75,15 +68,15 @@ public class Playerscript : MonoBehaviour
     public bool AreuDeadYet { get; private set; }
 
     private void Start()
-    {
-        rb = GetComponent<Rigidbody2D>();
-        capsule = GetComponent<CapsuleCollider2D>();
+    { 
+         rb = GetComponent<Rigidbody2D>() ;
+        capsule  = GetComponent<CapsuleCollider2D>()  ;
 
-        Animator = GetComponent<Animator>();
-        SR = GetComponent<SpriteRenderer>();
+        Animator   = GetComponent<Animator>();
+         SR  = GetComponent<SpriteRenderer>();
 
         if (PlayerAudioSource == null)
-            PlayerAudioSource = GetComponent<AudioSource>();
+              PlayerAudioSource = GetComponent<AudioSource>();
 
         capsule.direction = CapsuleDirection2D.Horizontal;
         capsule.size = HorizontalColliderSize;
@@ -91,12 +84,15 @@ public class Playerscript : MonoBehaviour
         colliderIsVertical = false;
 
         Health = Maximum_Health;
+        if (HeartUI != null)
+            HeartUI.SetHearts(Health);
         jumpsLeft = MaxJumpsLeft;
         currentSpeed = MaxSpeed;
 
-        rb.gravityScale = 1f;
+        rb.gravityScale = 5f;
 
         UpdateHealth();
+        UpdateScore();
     }
 
     private void Update()
@@ -104,10 +100,6 @@ public class Playerscript : MonoBehaviour
         if (AreuDeadYet)
             return;
 
-        UpdateTimer();
-
-        if (Times_Up)
-            return;
 
         if (Keyboard.current == null)
             return;
@@ -119,42 +111,35 @@ public class Playerscript : MonoBehaviour
         UpdateAnimations();
     }
 
-   private void UpdateTimer()
+
+    private void UpdateClimbing()
     {
-        if (!Times_Up)
-        {
-            Gaming_Time -= Time.deltaTime;
+        rightWall = CheckWall(Vector2.right);
+        leftWall = CheckWall(Vector2.left);
 
-            if (Gaming_Time <= 0f)
-            {
-                Gaming_Time = 0f;
-                Times_Up = true;
-                Game_Over();
-                return;
-            }
-        }
+        isClimbing = false;
 
-        if (Timer != null)
-        {
-            Timer.text = "Time Left: " +
-                Mathf.CeilToInt(Gaming_Time);
-        }
+        rb.gravityScale = 5f;
+
+        UpdateColliderDirection();
     }
-
     private void ReadInput()
     {
         moveX = 0f;
         moveY = 0f;
 
-        if (Keyboard.current.leftArrowKey.isPressed)
+        if (!isClimbing)
         {
-            moveX = -1f;
-            SR.flipX = true;
-        }
-        else if (Keyboard.current.rightArrowKey.isPressed)
-        {
-            moveX = 1f;
-            SR.flipX = false;
+            if (Keyboard.current.leftArrowKey.isPressed)
+            {
+                moveX = -1f;
+                SR.flipX = true;
+            }
+            else if (Keyboard.current.rightArrowKey.isPressed)
+            {
+                moveX = 1f;
+                SR.flipX = false;
+            }
         }
 
         if (Keyboard.current.upArrowKey.isPressed)
@@ -163,7 +148,6 @@ public class Playerscript : MonoBehaviour
         if (Keyboard.current.downArrowKey.isPressed)
             moveY = -1f;
     }
-
     private void UpdateMovementSpeed()
     {
         currentSpeed = MaxSpeed;
@@ -171,56 +155,64 @@ public class Playerscript : MonoBehaviour
         if (Keyboard.current.shiftKey.isPressed)
             currentSpeed *= SprintAccelerator;
     }
-
-    private void UpdateClimbing()
+    private void FixedUpdate()
     {
-        bool touchingRightWall = CheckWall(Vector2.right);
-        bool touchingLeftWall = CheckWall(Vector2.left);
+        if (AreuDeadYet)
+            return;
 
-        rightWall = touchingRightWall;
-        leftWall = touchingLeftWall;
+        if (isClimbing)
+        {
+            rb.linearVelocity = new Vector2(
+                0f,
+                moveY * ClimbSpeed
+            );
 
-        bool touchingWall = touchingRightWall || touchingLeftWall;
-
-        isClimbing =
-            touchingWall &&
-            !isGrounded &&
-            Time.time >= wallJumpLockUntil;
-
-        rb.gravityScale = isClimbing ? 0f : 1f;
-
-        UpdateColliderDirection();
+        }
+        else
+        {
+            rb.linearVelocity = new Vector2(
+                moveX * currentSpeed,
+                rb.linearVelocity.y
+            );
+        }
     }
-
     private bool CheckWall(Vector2 direction)
     {
         Bounds bounds = capsule.bounds;
 
-        float startX = direction.x > 0f
-            ? bounds.max.x + 0.02f
-            : bounds.min.x - 0.02f;
+        float edgeX = direction.x > 0
+            ? bounds.max.x
+            : bounds.min.x;
 
-        for (int i = -1; i <= 1; i++)
+        Vector2 origin = new Vector2(
+            edgeX + direction.x * 0.03f,
+            bounds.center.y
+        );
+
+        float[] verticalOffsets =
         {
-            Vector2 origin = new Vector2(
-                startX,
-                bounds.center.y + i * WallCheckHeight * 0.5f
-            );
+        0f,
+        0.2f,
+        -0.2f
+    };
+        foreach (float offset in verticalOffsets)
+        {
+            Vector2 rayOrigin = origin + Vector2.up * offset;
 
             RaycastHit2D hit = Physics2D.Raycast(
-                origin,
+                rayOrigin,
                 direction,
                 SurfaceCheckDistance,
                 ClimbableLayer
             );
 
             if (hit.collider != null)
+            {
                 return true;
+            }
         }
-
         return false;
     }
-
     private void UpdateColliderDirection()
     {
         if (isClimbing == colliderIsVertical)
@@ -242,7 +234,7 @@ public class Playerscript : MonoBehaviour
         }
     }
 
-   
+
     private void HandleJumping()
     {
         if (!Keyboard.current.spaceKey.wasPressedThisFrame)
@@ -253,18 +245,21 @@ public class Playerscript : MonoBehaviour
 
         Vector2 jumpDirection = Vector2.up;
 
-        if (isClimbing)
+        if (rightWall)
         {
-            jumpDirection = rightWall
-                ? Vector2.left
-                : Vector2.right;
+            jumpDirection = new Vector2(-1f, 1f).normalized;
 
-            isClimbing = false;
-            wallJumpLockUntil = Time.time + WallJumpLockDuration;
+            SR.flipX = true;
 
-            rb.gravityScale = 1f;
+            jumpsLeft = MaxJumpsLeft;
+        }
+        else if (leftWall)
+        {
+            jumpDirection = new Vector2(1f, 1f).normalized;
 
-            UpdateColliderDirection();
+            SR.flipX = false;
+
+            jumpsLeft = MaxJumpsLeft;
         }
 
         rb.linearVelocity = Vector2.zero;
@@ -279,9 +274,15 @@ public class Playerscript : MonoBehaviour
         if (JumpDust != null)
             JumpDust.Play();
 
-        if (PlayerAudioSource != null && JumpSound != null)
-            PlayerAudioSource.PlayOneShot(JumpSound);
+        if (PlayerAudioSource != null &&
+            JumpSound != null)
+        {
+            PlayerAudioSource.PlayOneShot(
+                JumpSound
+            );
+        }
     }
+
 
     private void UpdateAnimations()
     {
@@ -302,26 +303,7 @@ public class Playerscript : MonoBehaviour
         Animator.SetBool("Climbing", isClimbing);
     }
 
-    private void FixedUpdate()
-    {
-        if (AreuDeadYet)
-            return;
 
-        if (isClimbing)
-        {
-            rb.linearVelocity = new Vector2(
-                0f,
-                moveY * ClimbSpeed
-            );
-        }
-        else
-        {
-            rb.linearVelocity = new Vector2(
-                moveX * currentSpeed,
-                rb.linearVelocity.y
-            );
-        }
-    }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -357,17 +339,47 @@ public class Playerscript : MonoBehaviour
         }
     }
 
+
     private void Game_Over()
     {
         AreuDeadYet = true;
-        SceneManager.LoadScene("Game_Over");
+        SceneManager.LoadScene("Game Over");
     }
 
     public void UpdateHealth()
     {
-        if (HealthText != null)
+
+    }
+    public void TakeDamage(int damage)
+    {
+        if (AreuDeadYet)
+            return;
+
+        Health -= damage;
+        Health = Mathf.Clamp(Health, 0, Maximum_Health);
+
+        if (HeartUI != null)
+            HeartUI.SetHearts(Health);
+
+        UpdateHealth();
+
+        if (Health <= 0)
         {
-            HealthText.text = "Health: " + Health;
+            Game_Over();
         }
+    }
+    public void UpdateScore()
+    {
+        if (ScoreText != null)
+        {
+            ScoreText.text = "Cheese: " + Cheese_Collected;
+        }
+    }
+    public void CollectCheese()
+    {
+        Cheese_Collected++;
+        UpdateScore();
+
+        GameManager.FinalScore = Cheese_Collected;
     }
 }

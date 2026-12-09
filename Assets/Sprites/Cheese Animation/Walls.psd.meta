@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 39a046494bff7314da571496bffcf7f8
+guid: 21a24d309e57f3343a910394dd349e4f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6699775223107432362
-    second: Cheese_top_0
+      213: -3218248262026354849
+    second: Walls_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -152,13 +152,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Cheese_top_0
+      name: Walls_0
       rect:
         serializedVersion: 2
-        x: 18
-        y: 23
-        width: 39
-        height: 28
+        x: 317
+        y: 495
+        width: 683
+        height: 162
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -167,8 +167,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: aaf284881126afc50800000000000000
-      internalID: 6699775223107432362
+      spriteID: f5f96e6b14c7653d0800000000000000
+      internalID: -3218248262026354849
       vertices: []
       indices: 
       edges: []
@@ -187,7 +187,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Cheese_top_0: 6699775223107432362
+      Walls_0: -3218248262026354849
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

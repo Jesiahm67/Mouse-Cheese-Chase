@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7428754499257936044}
   - component: {fileID: 4196347721535765579}
   - component: {fileID: -4987496731701298161}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Climbing_surface_0
   m_TagString: Climbable
   m_Icon: {fileID: 0}
@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 36.2, y: 27.8238, z: 0}
-  m_LocalScale: {x: 1.3072258, y: 6.1333413, z: 1}
+  m_LocalScale: {x: 21.304173, y: 6.291369, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -99,7 +99,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3008686861731588448}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -126,7 +126,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.04026605, y: 0.11231995}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -136,5 +136,5 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.66, y: 7.02}
+  m_Size: {x: 0.1120088, y: 6.7953606}
   m_EdgeRadius: 0

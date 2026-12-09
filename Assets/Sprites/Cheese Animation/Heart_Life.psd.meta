@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 6e99a2e69443911458fbd2b4522a63fa
+guid: cbf44a4de7d5514489441af60970d55d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 950783338870570387
-    second: Cheese_bottom(2)_0
+      213: -2949811770952852498
+    second: Heart_Life_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -152,12 +152,12 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Cheese_bottom(2)_0
+      name: Heart_Life_0
       rect:
         serializedVersion: 2
-        x: 10
-        y: 17
-        width: 28
+        x: 16
+        y: 26
+        width: 23
         height: 28
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -167,8 +167,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 39d7db3c86cd13d00800000000000000
-      internalID: 950783338870570387
+      spriteID: eebd616b2d92017d0800000000000000
+      internalID: -2949811770952852498
       vertices: []
       indices: 
       edges: []
@@ -187,7 +187,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Cheese_bottom(2)_0: 950783338870570387
+      Heart_Life_0: -2949811770952852498
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
