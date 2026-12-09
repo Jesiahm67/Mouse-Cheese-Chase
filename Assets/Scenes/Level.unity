@@ -180,11 +180,11 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: b0f75cd0d99106d42b73107d51391c20, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -1333,7 +1333,7 @@ MonoBehaviour:
   SpawnPoints:
   - {fileID: 1958464249}
   - {fileID: 716107753}
-  SpawnInterval: 30
+  SpawnInterval: 5
   MaxEnemies: 10
 --- !u!4 &2050615102
 Transform:
