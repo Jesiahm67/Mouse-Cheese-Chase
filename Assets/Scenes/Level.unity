@@ -728,6 +728,7 @@ GameObject:
   - component: {fileID: 1326114902}
   - component: {fileID: 1326114901}
   - component: {fileID: 1326114900}
+  - component: {fileID: 1326114904}
   m_Layer: 6
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -853,6 +854,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1326114904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1326114899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7b7fb1e365edd941965dafc475cd605, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BackgroundColorChanger
+  startColor: {r: 0.9333334, g: 0.654902, b: 0.3921569, a: 1}
+  endColor: {r: 0.033018887, g: 0.11276761, b: 1, a: 1}
+  transitionTime: 5
 --- !u!1001 &1366314034
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -1,16 +1,17 @@
+using TMPro;
 using UnityEngine;
 
 public class Score : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public TMP_Text scoreText;
+    public TMP_Text highScoreText;
+
     void Start()
     {
-        
-    }
+        scoreText.text = "Score: " + Playerscript.CurrentScore;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        highScoreText.text =
+            "High Score: " +
+            PlayerPrefs.GetInt("HighScore", 0);
     }
 }

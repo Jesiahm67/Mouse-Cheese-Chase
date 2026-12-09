@@ -25,10 +25,11 @@ public class Playerscript : MonoBehaviour
 
     [Header("Score")]
     public int Cheese_Collected = 0;
+    public static int CurrentScore;
     public TextMeshPro ScoreText;
 
     [Header("Movement")]
-    public float MaxSpeed = 30f;
+    public float MaxSpeed = 25;
     public float SprintAccelerator = 2.5f;
 
     private float currentSpeed;
@@ -36,7 +37,7 @@ public class Playerscript : MonoBehaviour
     private float moveY;
 
     [Header("Jumping")]
-    public float MaxJumpingForce = 60f;
+    public float MaxJumpingForce = 45f;
     public ParticleSystem JumpDust;
     public AudioClip JumpSound;
 
@@ -317,7 +318,7 @@ public class Playerscript : MonoBehaviour
 
     private void OnCollisionExit2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground"))
+        if (collision.collider.CompareTag("Ground"))
             isGrounded = false;
     }
 
@@ -342,6 +343,7 @@ public class Playerscript : MonoBehaviour
 
     private void Game_Over()
     {
+        Playerscript.CurrentScore = Cheese_Collected;
         AreuDeadYet = true;
         SceneManager.LoadScene("Game Over");
     }
@@ -378,8 +380,14 @@ public class Playerscript : MonoBehaviour
     public void CollectCheese()
     {
         Cheese_Collected++;
-        UpdateScore();
 
-        GameManager.FinalScore = Cheese_Collected;
+        CurrentScore = Cheese_Collected;
+
+        if (CurrentScore > PlayerPrefs.GetInt("HighScore", 0))
+        {
+             PlayerPrefs.SetInt("HighScore", CurrentScore);
+            PlayerPrefs.Save();
+        }
+        UpdateScore();
     }
 }
