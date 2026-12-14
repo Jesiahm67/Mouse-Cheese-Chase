@@ -4,7 +4,7 @@ public class BackgroundColorChanger : MonoBehaviour
 {
     [SerializeField] private Color startColor = Color.blue;
     [SerializeField] private Color endColor = Color.red;
-    [SerializeField] private float transitionTime = 5f;
+    [SerializeField] private float transitionTime = 10f;
 
     private Camera cam;
     private float timer;

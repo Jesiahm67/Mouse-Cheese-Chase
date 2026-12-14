@@ -370,7 +370,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   cheesePrefab: {fileID: 3541202109467445253, guid: 29713f428f09c0146a98c153f59569f4, type: 3}
-  MaxCheese: 5
+  MaxCheese: 10
   Spawninterval: 2
   minBounds: {x: 16, y: 105}
   maxBounds: {x: 217, y: 12}
@@ -895,7 +895,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3487886704748835116, guid: 7fba7f8cd2636c6468fda296ea342e85, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1
+      value: 3.800003
       objectReference: {fileID: 0}
     - target: {fileID: 3487886704748835116, guid: 7fba7f8cd2636c6468fda296ea342e85, type: 3}
       propertyPath: m_LocalPosition.z
@@ -976,7 +976,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Sample text
+  m_text: Score
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1003,8 +1003,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 72
+  m_fontSizeBase: 72
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1042,7 +1042,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -16.290794, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   _SortingLayer: 0
@@ -1116,7 +1116,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 46, y: 103.5}
+  m_AnchoredPosition: {x: 32.1, y: 104}
   m_SizeDelta: {x: 20, y: 5}
   m_Pivot: {x: 0.50000006, y: 0.5000001}
 --- !u!212 &1645079588 stripped
@@ -1155,7 +1155,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3487886704748835116, guid: 7fba7f8cd2636c6468fda296ea342e85, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1
+      value: 3.800003
       objectReference: {fileID: 0}
     - target: {fileID: 3487886704748835116, guid: 7fba7f8cd2636c6468fda296ea342e85, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1594,7 +1594,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3487886704748835116, guid: 7fba7f8cd2636c6468fda296ea342e85, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.8
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 3487886704748835116, guid: 7fba7f8cd2636c6468fda296ea342e85, type: 3}
       propertyPath: m_LocalPosition.z

@@ -8,6 +8,9 @@ public class Enemy : MonoBehaviour
     [Header("Stats")]
     public float MoveSpeed = 8f;
     public int Damage = 1;
+    public float MoveSpeedIncreaseAmount = 1.5f;
+    public float SpeedIncrease = 5f;
+    public float speedtimer = 0f;
 
     [Header("Attack")]
     public float DamageCooldown = 1f;
@@ -55,6 +58,12 @@ public class Enemy : MonoBehaviour
         {
             sr.flipX =
                 direction.x < 0;
+        }
+        speedtimer += Time.fixedDeltaTime;
+        if (speedtimer >= SpeedIncrease)
+        {
+            MoveSpeed += MoveSpeedIncreaseAmount;
+            speedtimer = 0f;
         }
     }
 

@@ -5,7 +5,6 @@ public class CheeseSpawner: MonoBehaviour
     public GameObject   cheesePrefab;
      public int MaxCheese = 10;
     public  float Spawninterval = 2f;
-
     public Vector2 minBounds;
      public Vector2 maxBounds;
 

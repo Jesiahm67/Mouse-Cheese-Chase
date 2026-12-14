@@ -10,8 +10,8 @@ public class EnemySpawner : MonoBehaviour
     public Transform[] SpawnPoints;
 
     [Header("Settings")]
-    public float SpawnInterval = 5f;
-    public int MaxEnemies = 5;
+    public float SpawnInterval = 10f;
+    public int MaxEnemies = 15;
 
     private int currentEnemies;
 

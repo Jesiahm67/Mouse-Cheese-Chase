@@ -29,15 +29,17 @@ public class Playerscript : MonoBehaviour
     public TextMeshPro ScoreText;
 
     [Header("Movement")]
-    public float MaxSpeed = 25;
+    public float MaxSpeed = 20;
     public float SprintAccelerator = 2.5f;
-
+    public float MoveSpeedIncreaseAmount = 1.5f;
+    public float SpeedIncrease = 5f;
+    public float speedtimer = 0f;
     private float currentSpeed;
     private float moveX;
     private float moveY;
 
     [Header("Jumping")]
-    public float MaxJumpingForce = 45f;
+    public float MaxJumpingForce = 30f;
     public ParticleSystem JumpDust;
     public AudioClip JumpSound;
 
@@ -94,6 +96,12 @@ public class Playerscript : MonoBehaviour
 
         UpdateHealth();
         UpdateScore();
+        speedtimer += Time.fixedDeltaTime;
+        if (speedtimer >= SpeedIncrease)
+        {
+            MaxSpeed += MoveSpeedIncreaseAmount;
+            speedtimer = 0f;
+        }
     }
 
     private void Update()
