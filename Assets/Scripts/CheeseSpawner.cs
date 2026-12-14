@@ -3,8 +3,8 @@ using UnityEngine;
 public class CheeseSpawner: MonoBehaviour
 {
     public GameObject   cheesePrefab;
-     public int MaxCheese = 10;
-    public  float Spawninterval = 2f;
+     public int MaxCheese = 15;
+    public  float Spawninterval = 1.25f;
     public Vector2 minBounds;
      public Vector2 maxBounds;
 
